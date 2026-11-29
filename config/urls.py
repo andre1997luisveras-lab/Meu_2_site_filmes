@@ -18,6 +18,8 @@ from django.contrib import admin
 from django.urls import path
 from paginas import views
 
+from colecao import views as colecao_views
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.inicio),
@@ -29,4 +31,6 @@ urlpatterns = [
     path('projetos/<int:id>/', views.detalhe_projeto),
     path('projetos/<int:id>/editar/', views.editar_projeto),
     path('projetos/<int:id>/excluir/', views.excluir_projeto),
+
+    path('filme/', colecao_views.filme),
 ]

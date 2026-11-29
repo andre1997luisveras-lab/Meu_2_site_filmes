@@ -1,0 +1,21 @@
+{ % extends "base.html" % }
+{ % block conteudo % }
+<h1>Meus Filmes</h1>
+<a class="botao" href="/filme/novo/">+ Novo Filme</a>
+
+<div class="grade">
+{% for item in filme %}
+  <div class="cartao">
+    <h2><a href="/filme/{{ item.id }}/">{{ item.titulo }}</a></h2>
+    <p>{{ item.autor }} · {{ item.ano }}</p>
+    <p>
+      <span class="etiqueta">{{ item.genero }}</span>
+      {% if item.lido %}<span class="etiqueta">Já li ✔</span>{% else %}<span 
+class="etiqueta nao">Quero ler</span>{% endif %}
+    </p>
+  </div>
+{% empty %}
+  <p>Nenhum Filme cadastrado ainda.</p>
+{% endfor %}
+</div>
+{% endblock %}
