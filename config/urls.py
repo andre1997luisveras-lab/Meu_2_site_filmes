@@ -33,4 +33,5 @@ urlpatterns = [
     path('projetos/<int:id>/excluir/', views.excluir_projeto),
 
     path('filme/', colecao_views.filme),
+    path('filme/novo/', colecao_views.novo_filme),
 ]
