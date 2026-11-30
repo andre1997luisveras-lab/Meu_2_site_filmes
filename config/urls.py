@@ -35,4 +35,6 @@ urlpatterns = [
     path('filme/', colecao_views.filme),
     path('filme/novo/', colecao_views.novo_filme),
     path('filme/<int:id>/', colecao_views.detalhe_filme),
+    path('filme/<int:id>/editar/', colecao_views.editar_filme),
+
 ]

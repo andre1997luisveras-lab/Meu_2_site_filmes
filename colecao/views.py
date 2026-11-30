@@ -21,3 +21,14 @@ def novo_filme(request):
 def detalhe_filme(request, id):
     item = get_object_or_404(Filme, id=id)
     return render(request, "detalhe_filme.html", {"item": item})
+
+def editar_filme(request, id):
+    item = get_object_or_404(Filme, id=id)
+    if request.method == "POST":
+        form = FilmeForm(request.POST, instance=item)
+        if form.is_valid():
+            form.save()
+            return redirect("/filme/")
+    else:
+        form = FilmeForm(instance=item)
+    return render(request, "form_filme.html", {"form": form, "titulo": "Editar livro"})
