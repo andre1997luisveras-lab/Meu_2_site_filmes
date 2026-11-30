@@ -7,7 +7,7 @@
 {% for item in filme %}
   <div class="cartao">
     <h2><a href="/filme/{{ item.id }}/">{{ item.titulo }}</a></h2>
-    <p>{{ item.autor }} · {{ item.ano }}</p>
+    <p>{{ item.diretor }} · {{ item.ano }}</p>
     <p>
       <span class="etiqueta">{{ item.genero }}</span>
       {% if item.visto %}<span class="etiqueta">Já assisti ✔</span>{% else %}<span class="etiqueta nao">Quero assitir</span>{% endif %}
