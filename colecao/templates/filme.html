@@ -1,5 +1,5 @@
-{ % extends "base.html" % }
-{ % block conteudo % }
+{% extends "base.html" %}
+{% block conteudo %}
 <h1>Meus Filmes</h1>
 <a class="botao" href="/filme/novo/">+ Novo Filme</a>
 
@@ -10,8 +10,7 @@
     <p>{{ item.autor }} · {{ item.ano }}</p>
     <p>
       <span class="etiqueta">{{ item.genero }}</span>
-      {% if item.lido %}<span class="etiqueta">Já li ✔</span>{% else %}<span 
-class="etiqueta nao">Quero ler</span>{% endif %}
+      {% if item.visto %}<span class="etiqueta">Já assisti ✔</span>{% else %}<span class="etiqueta nao">Quero assitir</span>{% endif %}
     </p>
   </div>
 {% empty %}

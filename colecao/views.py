@@ -3,8 +3,11 @@ from django.shortcuts import render, redirect, get_object_or_404
 from .models import Genero, Filme
 from .forms import FilmeForm
 
+def inicio(request):
+    return render(request, "inicio.html")
+
 def filme(request):
-    dados = {"livros": Filme.objects.all()}
+    dados = {"filme": Filme.objects.all()}
     return render(request, "filme.html", dados)
 
 def novo_filme(request):
@@ -16,7 +19,7 @@ def novo_filme(request):
 
     else:
         form = FilmeForm
-    return render(request, "form_livro.html", {"form": form, "titulo": "Novo filme"})
+    return render(request, "form_filme.html", {"form": form, "titulo": "Novo filme"})
 
 def detalhe_filme(request, id):
     item = get_object_or_404(Filme, id=id)
@@ -31,7 +34,7 @@ def editar_filme(request, id):
             return redirect("/filme/")
     else:
         form = FilmeForm(instance=item)
-    return render(request, "form_filme.html", {"form": form, "titulo": "Editar livro"})
+    return render(request, "form_filme.html", {"form": form, "titulo": "Editar filme"})
 
 def excluir_filme(request, id):
     item = get_object_or_404(Filme, id=id)

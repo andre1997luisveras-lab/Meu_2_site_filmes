@@ -20,25 +20,13 @@ from paginas import views
 
 from colecao import views as colecao_views
 
-urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('', views.inicio),
-    path('sobre/',views.sobre),
-    path('contato',views.contato),
-    path('projetos/', views.projetos),
-    path('categoria/', views.categoria),
-    path('projetos/novo/', views.novo_projeto),
-    path('projetos/<int:id>/', views.detalhe_projeto),
-    path('projetos/<int:id>/editar/', views.editar_projeto),
-    path('projetos/<int:id>/excluir/', views.excluir_projeto),
-
-    
-    
+urlpatterns = [ 
+path('admin/', admin.site.urls),
+    path('', colecao_views.inicio),                   
     path('filme/', colecao_views.filme),
     path('filme/novo/', colecao_views.novo_filme),
     path('filme/<int:id>/', colecao_views.detalhe_filme),
     path('filme/<int:id>/editar/', colecao_views.editar_filme),
     path('filme/<int:id>/excluir/', colecao_views.excluir_filme),
-
 
 ]
