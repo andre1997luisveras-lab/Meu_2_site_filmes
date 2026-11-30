@@ -32,3 +32,10 @@ def editar_filme(request, id):
     else:
         form = FilmeForm(instance=item)
     return render(request, "form_filme.html", {"form": form, "titulo": "Editar livro"})
+
+def excluir_filme(request, id):
+    item = get_object_or_404(Filme, id=id)
+    if request.method == "POST":
+        item.delete()
+        return redirect("/filme/")
+    return render(request, "excluir_filme.html", {"item": item})
