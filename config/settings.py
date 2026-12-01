@@ -143,3 +143,10 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+STATIC_URL = 'static/'
+STATIC_ROOT = BASE_DIR / "staticfiles"
+
+# Arquivos enviados pelo usuário (capas dos filmes)
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media"

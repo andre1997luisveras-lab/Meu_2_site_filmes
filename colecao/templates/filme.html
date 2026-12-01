@@ -3,18 +3,29 @@
 <h1>Meus Filmes</h1>
 <a class="botao" href="/filme/novo/">+ Novo Filme</a>
 
-<div class="grade">
+<div class="grade" style="grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));">
 {% for item in filme %}
-  <div class="cartao">
-    <h2><a href="/filme/{{ item.id }}/">{{ item.titulo }}</a></h2>
-    <p>{{ item.diretor }} · {{ item.ano }}</p>
-    <p>
-      <span class="etiqueta">{{ item.genero }}</span>
-      {% if item.visto %}<span class="etiqueta">Já assisti ✔</span>{% else %}<span class="etiqueta nao">Quero assitir</span>{% endif %}
-    </p>
+  <div class="cartao" style="display:flex; gap:16px; align-items:flex-start;">
+
+    {% if item.capa %}
+      <a href="/filme/{{ item.id }}/" style="flex-shrink:0;">
+        <img src="{{ item.capa.url }}" alt="Capa de {{ item.titulo }}"
+             style="width:100px; height:150px; object-fit:cover; border-radius:6px; display:block;">
+      </a>
+    {% endif %}
+
+    <div>
+      <h2 style="margin-top:0;"><a href="/filme/{{ item.id }}/">{{ item.titulo }}</a></h2>
+      <p>{{ item.diretor }} · {{ item.ano }}</p>
+      <p>
+        <span class="etiqueta">{{ item.genero }}</span>
+        {% if item.visto %}<span class="etiqueta">Já assisti ✔</span>{% else %}<span class="etiqueta nao">Quero assistir</span>{% endif %}
+      </p>
+    </div>
+
   </div>
 {% empty %}
-  <p>Nenhum Filme cadastrado ainda.</p>
+  <p>Nenhum filme cadastrado ainda.</p>
 {% endfor %}
 </div>
 {% endblock %}

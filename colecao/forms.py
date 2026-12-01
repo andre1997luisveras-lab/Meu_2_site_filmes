@@ -4,4 +4,4 @@ from .models import Filme
 class FilmeForm(forms.ModelForm):
     class Meta:
         model = Filme
-        fields = ["titulo", "diretor", "ano", "genero", "visto"]
+        fields = ["titulo", "diretor", "ano", "genero", "visto", "capa"]

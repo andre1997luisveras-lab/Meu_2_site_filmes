@@ -111,3 +111,19 @@ bold; margin-bottom: 4px; }
     font-size: 13px;
     padding: 20px;
 }
+
+.capa {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.capa-detalhe {
+    max-width: 250px;
+    border-radius: 8px;
+    float: right;
+    margin-left: 20px;
+}

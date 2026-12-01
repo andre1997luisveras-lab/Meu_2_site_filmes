@@ -19,14 +19,18 @@ from django.urls import path
 from paginas import views
 
 from colecao import views as colecao_views
+from django.conf import settings
+from django.conf.urls.static import static
 
-urlpatterns = [ 
-path('admin/', admin.site.urls),
-    path('', colecao_views.inicio),                   
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', colecao_views.inicio),
     path('filme/', colecao_views.filme),
     path('filme/novo/', colecao_views.novo_filme),
     path('filme/<int:id>/', colecao_views.detalhe_filme),
     path('filme/<int:id>/editar/', colecao_views.editar_filme),
     path('filme/<int:id>/excluir/', colecao_views.excluir_filme),
-
 ]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
