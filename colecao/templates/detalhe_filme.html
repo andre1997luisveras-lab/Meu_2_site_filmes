@@ -9,15 +9,33 @@
 
   <div>
     <h1 style="margin-top:0;">{{ item.titulo }}</h1>
-    <p><strong>Diretor:</strong> {{ item.diretor }}</p>
+    <p>
+      <strong>Diretores:</strong>
+      {% for d in item.diretores.all %}
+        {{ d.nome }}{% if not forloop.last %}, {% endif %}
+      {% empty %}
+        Nenhum diretor informado
+      {% endfor %}
+    </p>
     <p><strong>Ano:</strong> {{ item.ano }}</p>
     <p><strong>Nota:</strong> {{ item.nota }}</p>
-    <p><strong>Gênero:</strong> {{ item.genero }}</p>
-    {% if item.visto %}
-      <p><span class="etiqueta">Já assisti ✔</span></p>
-    {% else %}
-      <p><span class="etiqueta nao">Quero assistir</span></p>
-    {% endif %}
+
+    <div class="linha-generos">
+      <strong>Gêneros:</strong>
+      {% for g in item.generos.all %}
+        <span class="etiqueta">{{ g.nome }}</span>
+      {% empty %}
+        <span>Nenhum gênero informado</span>
+      {% endfor %}
+    </div>
+
+    <div class="linha-status">
+      {% if item.visto %}
+        <span class="etiqueta status-visto">Já assisti ✔</span>
+      {% else %}
+        <span class="etiqueta status-quero-ver">Quero assistir</span>
+      {% endif %}
+    </div>
   </div>
 
 </div>

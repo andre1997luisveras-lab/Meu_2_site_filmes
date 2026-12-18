@@ -4,7 +4,58 @@
 <form method="post" enctype="multipart/form-data" class="formulario">
   {% csrf_token %}
   {{ form.as_p }}
+
+  <!-- Mostra os gêneros escolhidos embaixo do formulário com opção de remover -->
+  <div id="generos-selecionados" class="generos-selecionados"></div>
+
   <button type="submit" class="botao">Salvar</button>
   <a class="botao botao-cinza" href="/filme/">Voltar</a>
 </form>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const selectGeneros = document.getElementById("id_generos");
+    const containerTags = document.getElementById("generos-selecionados");
+
+    if (!selectGeneros || !containerTags) return;
+
+    function atualizarTags() {
+      containerTags.innerHTML = "";
+
+      Array.from(selectGeneros.options).forEach((option) => {
+        if (option.selected) {
+          const tag = document.createElement("span");
+          tag.className = "tag-genero-form";
+          tag.textContent = option.text;
+
+          const btnRemover = document.createElement("button");
+          btnRemover.type = "button";
+          btnRemover.className = "btn-remover-genero";
+          btnRemover.textContent = " ×";
+          btnRemover.setAttribute("aria-label", "Remover " + option.text);
+
+          btnRemover.addEventListener("click", function () {
+            option.selected = false;
+            atualizarTags();
+          });
+
+          tag.appendChild(btnRemover);
+          containerTags.appendChild(tag);
+        }
+      });
+    }
+
+    // Permite clicar para marcar ou desmarcar sem precisar segurar Ctrl
+    selectGeneros.addEventListener("mousedown", function (e) {
+      if (e.target.tagName === "OPTION") {
+        e.preventDefault();
+        e.target.selected = !e.target.selected;
+        atualizarTags();
+        selectGeneros.focus();
+      }
+    });
+
+    atualizarTags();
+  });
+</script>
 {% endblock %}

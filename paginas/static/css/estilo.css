@@ -1,8 +1,18 @@
+:root {
+  --cor-coral: #f3847a;
+  --cor-canela: #d87d32;
+  --cor-mostarda: #f3be36;
+  --cor-roxo: #8c63d6;
+  --cor-ciano: #43e2d4;
+  --cor-areia: #ffe4bf;
+  --cor-branco: #ffffff;
+}
+
 /* ===== Cores e fonte ===== */
 body {
     margin: 0;
     font-family: Arial, Helvetica, sans-serif;
-    background-color: #f4f6f8;
+    background-color: var(--cor-branco);
     background-image:
         linear-gradient(rgba(244, 246, 248, 0.85), rgba(244, 246, 248, 0.85)),
         url("/static/bg-cinema.jpg.jpeg");
@@ -11,10 +21,14 @@ body {
     background-attachment: fixed;
     color: #222;
 }
+
 /* ===== Menu do topo ===== */
 .topo {
-    background: #0c4b33;
-    color: white;
+    margin: 0;
+    background-color: var(--cor-canela);
+    background-image: linear-gradient(to right, var(--cor-coral), var(--cor-roxo));
+    background-size: cover;
+    color: var(--cor-branco);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -22,26 +36,59 @@ body {
 }
 .marca { font-size: 22px; font-weight: bold; }
 .topo nav a {
-    color: white;
+    color: var(--cor-roxo);
     text-decoration: none;
     margin-left: 20px;
+    display: inline-block;
+    background: var(--cor-branco);
+    padding: 8px 16px;
+    border: none;
+    border-radius: 16px;
+    font-size: 15px;
+    cursor: pointer;
+    margin: 6px;
 }
 .topo nav a:hover { text-decoration: underline; }
+
 /* ===== Área principal ===== */
 .conteudo {
     max-width: 900px;
     margin: 30px auto;
     padding: 0 20px;
 }
-h1 { color: #0c4b33; }
+h1 { color: var(--cor-roxo); }
+
 /* ===== Destaque da página inicial ===== */
 .destaque {
-    background: white;
-    border-radius: 10px;
+    background: var(--cor-branco);
+    border-radius: 16px;
     padding: 40px;
     text-align: center;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
+
+/* ===== Filtros da lista ===== */
+.filtros-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    background: var(--cor-branco);
+    padding: 14px 18px;
+    border-radius: 16px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    margin-top: 14px;
+    margin-bottom: 16px;
+}
+
+.filtros-form select {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    font-size: 14px;
+    background: var(--cor-branco);
+}
+
 /* ===== Cartões da lista ===== */
 .grade {
     display: grid;
@@ -50,48 +97,76 @@ h1 { color: #0c4b33; }
     margin-top: 16px;
 }
 .cartao {
-    background: white;
-    border-radius: 10px;
+    background: var(--cor-branco);
+    border-radius: 16px;
     padding: 16px 20px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-    border-left: 6px solid #2b7a5b;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    border-left: 6px solid var(--cor-coral);
 }
 .cartao h2 { margin: 0 0 6px; font-size: 20px; }
-.cartao h2 a { color: #0c4b33; text-decoration: none; }
+.cartao h2 a { color: var(--cor-roxo); text-decoration: none; }
 .cartao h2 a:hover { text-decoration: underline; }
 .cartao p { margin: 4px 0; color: #555; }
+
+.linha-generos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.linha-status {
+    margin-top: 8px;
+}
+
 .etiqueta {
     display: inline-block;
-    background: #e3f4ea;
-    color: #2b7a5b;
-    border-radius: 12px;
+    background: var(--cor-areia);
+    color: var(--cor-canela);
+    border-radius: 16px;
     padding: 2px 10px;
     font-size: 13px;
 }
-.etiqueta.nao { background: #fff4c2; color: #8a6d00; }
+.etiqueta.nao {
+    background: var(--cor-areia);
+    color: var(--cor-canela);
+}
+.etiqueta.status-visto {
+    background: var(--cor-ciano);
+    color: #143633;
+    font-weight: bold;
+}
+.etiqueta.status-quero-ver {
+    background: var(--cor-roxo);
+    color: var(--cor-branco);
+    font-weight: bold;
+}
+
 /* ===== Botões ===== */
 .botao {
     display: inline-block;
-    background: #2b7a5b;
+    background: var(--cor-coral);
     color: white;
     padding: 8px 16px;
     border: none;
-    border-radius: 6px;
+    border-radius: 16px;
     text-decoration: none;
     font-size: 15px;
     cursor: pointer;
-    margin: 4px 4px 4px 0;
+    margin: 4px;
 }
+
 .botao:hover { opacity: 0.85; }
-.botao-azul { background: #1a5fb4; }
-.botao-vermelho { background: #c01c28; }
-.botao-cinza { background: #6b7a73; }
+.botao-azul { background: var(--cor-roxo); }
+.botao-vermelho { background: var(--cor-coral); }
+.botao-cinza { background: var(--cor-mostarda); }
+
 /* ===== Formulário ===== */
 .formulario {
-    background: white;
-    border-radius: 10px;
+    background: var(--cor-branco);
+    border-radius: 16px;
     padding: 20px 28px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
     max-width: 520px;
 }
 .formulario p { margin: 12px 0; }
@@ -102,10 +177,45 @@ h1 { color: #0c4b33; }
     width: 100%;
     padding: 8px;
     border: 1px solid #ccc;
-    border-radius: 6px;
+    border-radius: 16px;
     font-size: 15px;
     box-sizing: border-box;
 }
+
+.generos-selecionados {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 16px;
+}
+
+.tag-genero-form {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: var(--cor-areia);
+    color: var(--cor-canela);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.btn-remover-genero {
+    background: none;
+    border: none;
+    color: var(--cor-coral);
+    font-weight: bold;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 2px;
+}
+
+.btn-remover-genero:hover {
+    opacity: 0.75;
+}
+
 /* ===== Rodapé ===== */
 .rodape {
     text-align: center;
@@ -128,4 +238,21 @@ h1 { color: #0c4b33; }
     border-radius: 8px;
     float: right;
     margin-left: 20px;
+}
+
+/* Evita que o link gigante da capa estoure o cartão do formulário */
+.formulario p:has(input[type="file"]) a {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: bottom;
+    font-size: 13px;
+    color: var(--cor-roxo);
+}
+
+.formulario input[type="file"] {
+    max-width: 100%;
+    margin-top: 6px;
 }

@@ -3,6 +3,39 @@
 <h1>Meus Filmes</h1>
 <a class="botao" href="/filme/novo/">+ Novo Filme</a>
 
+<!-- Filtros por gênero, diretor e ano de lançamento -->
+<form method="get" class="filtros-form">
+  <select name="genero">
+    <option value="">Todos os gêneros</option>
+    {% for g in generos %}
+      <option value="{{ g.id }}" {% if genero_selecionado == g.id|stringformat:"s" %}selected{% endif %}>
+        {{ g.nome }}
+      </option>
+    {% endfor %}
+  </select>
+
+  <select name="diretor">
+    <option value="">Todos os diretores</option>
+    {% for d in diretores %}
+      <option value="{{ d.id }}" {% if diretor_selecionado == d.id|stringformat:"s" %}selected{% endif %}>
+        {{ d.nome }}
+      </option>
+    {% endfor %}
+  </select>
+
+  <select name="ano">
+    <option value="">Todos os anos</option>
+    {% for ano_item in anos %}
+      <option value="{{ ano_item }}" {% if ano_selecionado == ano_item|stringformat:"s" %}selected{% endif %}>
+        {{ ano_item }}
+      </option>
+    {% endfor %}
+  </select>
+
+  <button type="submit" class="botao">Filtrar</button>
+  <a href="/filme/" class="botao botao-cinza">Limpar</a>
+</form>
+
 <div class="grade" style="grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));">
 {% for item in filme %}
   <div class="cartao" style="display:flex; gap:16px; align-items:flex-start;">
@@ -16,11 +49,32 @@
 
     <div>
       <h2 style="margin-top:0;"><a href="/filme/{{ item.id }}/">{{ item.titulo }}</a></h2>
-      <p>{{ item.diretor }} · {{ item.ano }}</p>
       <p>
-        <span class="etiqueta">{{ item.genero }}</span>
-        {% if item.visto %}<span class="etiqueta">Já assisti ✔</span>{% else %}<span class="etiqueta nao">Quero assistir</span>{% endif %}
+        {% for d in item.diretores.all %}
+          {{ d.nome }}{% if not forloop.last %}, {% endif %}
+        {% empty %}
+          Sem diretor
+        {% endfor %}
+        · {{ item.ano }}
       </p>
+
+      <!-- Linha de cima: gêneros -->
+      <div class="linha-generos">
+        {% for g in item.generos.all %}
+          <span class="etiqueta">{{ g.nome }}</span>
+        {% empty %}
+          <span class="etiqueta nao">Sem gênero</span>
+        {% endfor %}
+      </div>
+
+      <!-- Linha de baixo: status de assistido -->
+      <div class="linha-status">
+        {% if item.visto %}
+          <span class="etiqueta status-visto">Já assisti ✔</span>
+        {% else %}
+          <span class="etiqueta status-quero-ver">Quero assistir</span>
+        {% endif %}
+      </div>
     </div>
 
   </div>
